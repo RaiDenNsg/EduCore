@@ -1,40 +1,30 @@
-import { useEffect, useState } from "react";
-import { useAuth, type Role } from "@/features/auth/auth-context";
+import { useAuth } from "@/features/auth/auth-context";
 import { PortalPage } from "@/features/portal/PortalPage";
-import { supabase } from "@/lib/supabase";
+import { useReport } from "@/features/reports/report";
 
-const roles: [Role, string][] = [
-  ["school_admin", "Administrators"], ["teacher", "Teachers"], ["student", "Students"], ["parent", "Parents"],
-];
-
-function AccountSummary() {
-  const [rows, setRows] = useState<{ role: Role | null }[] | null>(null);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    supabase.from("profiles").select("role").then(({ data, error }) => {
-      if (error) setError(error.message);
-      else setRows(data as { role: Role | null }[]);
-    });
-  }, []);
-
+function AdminSummary() {
+  const { data, error } = useReport();
   if (error) return <p className="text-sm text-destructive">{error}</p>;
-  if (!rows) return <p className="text-sm">Loading…</p>;
+  if (!data) return <p className="text-sm">Loading…</p>;
+
+  const rows = [
+    ["Active students", data.students],
+    ["Active teachers", data.teachers],
+    ["Attendance today", data.marked ? `${data.present} of ${data.marked} marked present` : "Not taken"],
+    ["Students with dues", data.dues.length],
+    ["Total outstanding", `Rs. ${data.dues.reduce((s, d) => s + d.due, 0).toLocaleString("en-IN")}`],
+    ["Library books issued", data.booksOut],
+  ];
 
   return (
-    <table className="w-full max-w-md border bg-card text-sm">
-      <thead className="border-b text-left text-muted-foreground">
-        <tr><th className="px-3 py-2 font-medium">Account type</th><th className="px-3 py-2 text-right font-medium">Accounts</th></tr>
-      </thead>
-      <tbody>
-        {roles.map(([role, label]) => (
-          <tr key={role} className="border-b last:border-0">
-            <td className="px-3 py-2">{label}</td>
-            <td className="px-3 py-2 text-right tabular-nums">{rows.filter((r) => r.role === role).length}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <dl className="max-w-md divide-y rounded-md border bg-card text-sm">
+      {rows.map(([label, value]) => (
+        <div key={label} className="flex justify-between px-3 py-2">
+          <dt className="text-muted-foreground">{label}</dt>
+          <dd className="font-medium tabular-nums">{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -46,7 +36,7 @@ export function DashboardPage() {
     <div className="space-y-4">
       <h1 className="text-lg font-semibold">Dashboard</h1>
       {profile?.role === "school_admin"
-        ? <AccountSummary />
+        ? <AdminSummary />
         : <p className="text-sm text-muted-foreground">Welcome, {profile?.full_name}.</p>}
     </div>
   );

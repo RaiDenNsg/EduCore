@@ -1,5 +1,5 @@
 import {
-  BookOpen, Briefcase, CalendarCheck, Clock, GraduationCap, KeyRound, LayoutDashboard,
+  BookOpen, Briefcase, CalendarCheck, ChartColumn, Clock, GraduationCap, KeyRound, LayoutDashboard,
   Library, Megaphone, NotebookPen, Settings, Shapes, Users, Wallet,
 } from "lucide-react";
 import { AttendancePage } from "@/features/attendance/AttendancePage";
@@ -12,6 +12,7 @@ import { HomeworkPage } from "@/features/homework/HomeworkPage";
 import { LibraryPage } from "@/features/library/LibraryPage";
 import { NoticesPage } from "@/features/notices/NoticesPage";
 import { AccessPage } from "@/features/portal/AccessPage";
+import { ReportsPage } from "@/features/reports/ReportsPage";
 import { SchoolSettingsPage } from "@/features/school/SchoolSettingsPage";
 import { StaffPage } from "@/features/staff/StaffPage";
 import { StudentsPage } from "@/features/students/StudentsPage";
@@ -31,6 +32,7 @@ export const pages: { path: string; label: string; icon: typeof Settings; roles?
   { path: "/notices", label: "Notices", icon: Megaphone, element: <NoticesPage /> },
   { path: "/fees", label: "Fees", icon: Wallet, roles: admin, element: <FeesPage /> },
   { path: "/library", label: "Library", icon: Library, roles: admin, element: <LibraryPage /> },
+  { path: "/reports", label: "Reports", icon: ChartColumn, roles: admin, element: <ReportsPage /> },
   { path: "/staff", label: "Staff", icon: Briefcase, roles: admin, element: <StaffPage /> },
   { path: "/classes", label: "Classes", icon: Shapes, roles: admin, element: <ClassesPage /> },
   { path: "/subjects", label: "Subjects", icon: BookOpen, roles: admin, element: <SubjectsPage /> },
