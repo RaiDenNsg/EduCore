@@ -30,7 +30,7 @@ export function LoginPage() {
       <form onSubmit={onSubmit} noValidate className="w-full max-w-sm space-y-4 rounded-md border bg-card p-6">
         <div>
           <h1 className="text-xl font-semibold text-primary">EduCore</h1>
-          <p className="text-sm text-muted-foreground">KIST College & SS</p>
+          <p className="text-sm text-muted-foreground">School management system</p>
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="email">Email</Label>

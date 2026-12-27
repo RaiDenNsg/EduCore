@@ -1,3 +1,4 @@
+import { SchoolName } from "@/features/school/SchoolName";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { selectClass } from "@/features/students/StudentForm";
@@ -73,7 +74,7 @@ export function ReportCard({ exam, fixedStudentId }: { exam: Exam; fixedStudentI
         <>
           <section className="space-y-3 rounded-md border bg-card p-5 text-sm print:border-0">
             <header className="text-center">
-              <h2 className="text-lg font-semibold">KIST College & SS</h2>
+              <h2 className="text-lg font-semibold"><SchoolName /></h2>
               <p>{exam.name} · Report card</p>
             </header>
             <p><strong>{student.full_name}</strong> · {student.admission_no}</p>

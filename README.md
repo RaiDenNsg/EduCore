@@ -1,32 +1,47 @@
-# React + TypeScript + Vite
+# EduCore
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A school management system built with React, TypeScript, Vite, Tailwind CSS, shadcn/ui and Supabase.
 
-Currently, two official plugins are available:
+## Features
+- Role-based access for school admins, teachers, students and parents, enforced with Row Level Security
+- Students, staff, classes, sections and subjects
+- Student and staff attendance
+- Timetable and homework
+- Exams, marks and printable report cards
+- Fees, part payments and receipts
+- Library, notices, reports and dashboard
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Setup
+1. `npm install`
+2. Create a Supabase project and turn off public sign-ups.
+3. Run `supabase/migrations/0001_auth_foundation.sql` in the SQL Editor.
+4. Add an admin user under Authentication, then run (with that email):
+   ```sql
+   with s as (
+     insert into public.schools (name, code) values ('KIST College & SS','KIST') returning id
+   )
+   update public.profiles set role = 'school_admin', school_id = s.id
+   from s where email = 'admin@example.com';
+   ```
+5. Run migrations `0002` to `0011` in order.
+6. Run `supabase/seed.sql` for demo students.
+7. Create `.env.local`:
+   ```
+   VITE_SUPABASE_URL=your_project_url
+   VITE_SUPABASE_ANON_KEY=your_publishable_key
+   ```
+8. `npm run dev`
 
-## React Compiler
+## Demo data
+`supabase/demo_data.sql` adds attendance, marks and payments. Before running it, create teaching assignments, an exam named `First Terminal` and a `Tuition` fee in the app.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Logins
+Create users in Supabase Authentication, then link them:
+- Teachers: **Staff → Link**
+- Students and parents: **Portal access**
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Known limitations
+- No Super Admin screens
+- Homework has no online submission
+- No academic years or student promotion; fee dues follow the current class
+- Simplified letter grading

@@ -1,3 +1,4 @@
+import { SchoolName } from "@/features/school/SchoolName";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -148,7 +149,7 @@ export function FeesPage() {
       {receipt && student && (
         <div className="space-y-2">
           <section className="space-y-2 rounded-md border bg-card p-5 text-sm">
-            <h2 className="text-center text-lg font-semibold">KIST College & SS</h2>
+            <h2 className="text-center text-lg font-semibold"><SchoolName /></h2>
             <p className="text-center">Payment receipt #{receipt.receipt_no}</p>
             <p>Date: {receipt.paid_on}</p>
             <p>Student: {student.full_name} ({student.admission_no})</p>
