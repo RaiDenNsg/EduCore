@@ -1,0 +1,1 @@
+alter function private.check_loan() security definer;
