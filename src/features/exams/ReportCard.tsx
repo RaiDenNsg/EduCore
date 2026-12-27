@@ -13,11 +13,12 @@ const grade = (percent: number) => bands.find(([min]) => percent >= min)!;
 type Student = { id: string; full_name: string; admission_no: string; section_id: string };
 type Line = { id: string; name: string; obtained: number | null };
 
-export function ReportCard({ exam }: { exam: Exam }) {
+export function ReportCard({ exam, fixedStudentId }: { exam: Exam; fixedStudentId?: string }) {
   const [students, setStudents] = useState<Student[]>([]);
-  const [studentId, setStudentId] = useState("");
+  const [picked, setPicked] = useState("");
   const [result, setResult] = useState<{ id: string; lines: Line[] } | null>(null);
   const [error, setError] = useState("");
+  const studentId = fixedStudentId ?? picked;
   const student = students.find((s) => s.id === studentId);
 
   useEffect(() => {
@@ -60,10 +61,12 @@ export function ReportCard({ exam }: { exam: Exam }) {
 
   return (
     <div className="space-y-3">
-      <select value={studentId} onChange={(e) => setStudentId(e.target.value)} aria-label="Student" className={`${selectClass} max-w-md print:hidden`}>
-        <option value="">Select student</option>
-        {students.map((s) => <option key={s.id} value={s.id}>{s.full_name} ({s.admission_no})</option>)}
-      </select>
+      {!fixedStudentId && (
+        <select value={picked} onChange={(e) => setPicked(e.target.value)} aria-label="Student" className={`${selectClass} max-w-md print:hidden`}>
+          <option value="">Select student</option>
+          {students.map((s) => <option key={s.id} value={s.id}>{s.full_name} ({s.admission_no})</option>)}
+        </select>
+      )}
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       {student && lines.length === 0 && <p className="text-sm text-muted-foreground">No subjects are assigned to this section, or results are loading.</p>}
       {student && lines.length > 0 && (

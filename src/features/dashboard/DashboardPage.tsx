@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth, type Role } from "@/features/auth/auth-context";
+import { PortalPage } from "@/features/portal/PortalPage";
 import { supabase } from "@/lib/supabase";
 
 const roles: [Role, string][] = [
@@ -39,6 +40,8 @@ function AccountSummary() {
 
 export function DashboardPage() {
   const { profile } = useAuth();
+  if (profile?.role === "student" || profile?.role === "parent") return <PortalPage />;
+
   return (
     <div className="space-y-4">
       <h1 className="text-lg font-semibold">Dashboard</h1>

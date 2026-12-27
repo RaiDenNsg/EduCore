@@ -46,8 +46,8 @@ export function ExamsPage() {
       {isAdmin && (
         <form onSubmit={create} className="flex flex-wrap gap-2 sm:flex-nowrap print:hidden">
           <Input name="name" required placeholder="Exam name, e.g. First Terminal" aria-label="Exam name" />
-          <Input name="exam_date" type="date" required aria-label="Exam date" className="w-40" />
-          <Input name="full_marks" type="number" min={1} defaultValue={100} required aria-label="Full marks" className="w-24" />
+          <Input name="exam_date" type="date" required aria-label="Exam date" className="w-40 shrink-0" />
+          <Input name="full_marks" type="number" min={1} defaultValue={100} required aria-label="Full marks" className="w-24 shrink-0" />
           <Button type="submit">Create exam</Button>
         </form>
       )}
