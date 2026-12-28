@@ -44,4 +44,4 @@ Create users in Supabase Authentication, then link them:
 - No Super Admin screens
 - Homework has no online submission
 - No academic years or student promotion; fee dues follow the current class
-- Simplified letter grading
+- Simplified letter grading#
