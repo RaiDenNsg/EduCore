@@ -45,3 +45,4 @@ Create users in Supabase Authentication, then link them:
 - Homework has no online submission
 - No academic years or student promotion; fee dues follow the current class
 - Simplified letter grading
+- zzzz
